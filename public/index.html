@@ -190,23 +190,18 @@ document.addEventListener('change',async e=>{const t=e.target,[g,k]=t.id.split('
     for(const x of d.all)if(!await put(x.id,x))return;
     say('Restore complete: '+d.all.length+' entries');draw()}catch{say('The backup file is not valid')}}});
 function start(note){ready=true;$('#who').textContent=(cfg.name?cfg.name+', ':'')+note;draw()}
-const store={get key(){try{return sessionStorage.getItem('pw')||this.k}catch{return this.k}},set key(v){this.k=v;try{v?sessionStorage.setItem('pw',v):sessionStorage.removeItem('pw')}catch{}}};
 async function api(method,body){
-  const r=await fetch('/api/data',{method,headers:{'x-app-password':encodeURIComponent(store.key||''),'content-type':'application/json'},body:body&&JSON.stringify(body)});
+  const r=await fetch('/api/data',{method,headers:{'content-type':'application/json'},body:body&&JSON.stringify(body)});
   if(!r.ok)throw Object.assign(new Error('Server error '+r.status),{code:r.status});
   return r.json();
 }
-function logout(){store.key='';location.reload()}
-function login(msg){$('#who').textContent='Please log in';$('#nav').innerHTML='';
-  $('#m').innerHTML=`<form class="f" id="lg">${inp('Password','pw','password','','required autocomplete="current-password"')}<button class="p">Log in</button></form><p>${msg||''}</p>`;
-  $('#lg').onsubmit=e=>{e.preventDefault();store.key=$('#pw').value;load()}}
+function failed(){$('#who').textContent='Not connected';$('#nav').innerHTML='';
+  $('#m').innerHTML='<div class="f" role="alert"><span>Could not reach the server.</span><button class="p" id="retry">Try again</button></div>';
+  $('#retry').onclick=load}
 async function load(){
-  const had=store.key;
-  $('#m').textContent='Please wait\u2026';
-  try{const d=await api('GET');if(d.cfg)cfg=d.cfg;all=d.items;col={doc:id=>({set:value=>api('PUT',{id,value})})};
-    start('connected');const o=document.createElement('button');o.textContent='Log out';o.onclick=logout;$('#who').append(' ',o);
-    let t;const idle=()=>{clearTimeout(t);t=setTimeout(logout,30*60000)};['click','keydown','touchstart'].forEach(n=>addEventListener(n,idle));idle()
-  }catch(e){const wrong=e.code===401;if(wrong)store.key='';login(wrong?(had?'Wrong password.':''):e.code===503?'Set APP_PASSWORD (8+ characters) in Netlify, then redeploy.':'Could not reach the server.')}
+  $('#who').textContent='Connecting to database\u2026';$('#m').textContent='Please wait\u2026';
+  try{const d=await api('GET');if(d.cfg)cfg=d.cfg;all=d.items;col={doc:id=>({set:value=>api('PUT',{id,value})})};start('connected')}
+  catch{failed()}
 }
 load();
 </script></body></html>

@@ -1,7 +1,5 @@
 import { getStore } from "@netlify/blobs";
-import { createHash, timingSafeEqual } from "node:crypto";
 
-const hash = (s) => createHash("sha256").update(s).digest();
 const json = (body, status = 200) =>
   Response.json(body, { status, headers: { "cache-control": "no-store" } });
 
@@ -14,17 +12,6 @@ const validSettings = (v) =>
   v.cats.every((c) => /^c\d+$/.test(c.id) && typeof c.n === "string");
 
 export default async (req) => {
-  // no password on your own computer (netlify dev); the live site still needs one
-  const local = ["localhost", "127.0.0.1"].includes(new URL(req.url).hostname);
-  const password = process.env.APP_PASSWORD;
-  if (!local && (!password || password.length < 8)) return json({ error: "setup" }, 503);
-  let given = "";
-  try { given = decodeURIComponent(req.headers.get("x-app-password") || ""); } catch {}
-  if (!local && !timingSafeEqual(hash(given), hash(password))) {
-    await new Promise((r) => setTimeout(r, 1000)); // slows down guessing
-    return json({ error: "unauthorized" }, 401);
-  }
-
   const db = getStore({ name: "expense-ledger", consistency: "strong" });
 
   if (req.method === "GET") {
