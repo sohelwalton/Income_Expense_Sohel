@@ -1,4 +1,4 @@
-# Expense Ledger (Syed Sohel Rana)
+# Income and Expense (Syed Sohel Rana)
 
 ## Netlify ডেপ্লয়
 1. GitHub-এ নতুন **Private** repository খুলে এই ফোল্ডারের ভেতরের সব ফাইল ও ফোল্ডার আপলোড করুন (netlify.toml যেন একদম উপরে থাকে)।

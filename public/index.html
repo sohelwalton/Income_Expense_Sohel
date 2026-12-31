@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Expense Ledger</title>
+<title>Income and Expense</title>
 <meta name="claude:search" content="A Bengali daily expense tracker in Taka. Add and edit expenses, filter the list, view daily, monthly, yearly, category and custom reports, export CSV, and back up data. Styled like a red ledger book.">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -103,7 +103,7 @@ nav button.on{background:#12443a;color:#f1ddaa}
 @media(min-width:760px){.one{display:grid;grid-template-columns:1.25fr 1.5fr 1.25fr 1fr 1fr 1.25fr;gap:8px}.one input,.one select{width:100%;min-width:0}}
 @media print{nav,header,.f,#msg,.x{display:none}}
 </style></head><body>
-<header><h1>Expense Ledger <em>(Syed Sohel Rana)</em></h1><div id="who">Connecting to database…</div></header>
+<header><h1>Income and Expense <em>(Syed Sohel Rana)</em></h1><div id="who">Connecting to database…</div></header>
 <nav id="nav"></nav><div id="msg" role="status"></div><main id="m">Please wait…</main>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
